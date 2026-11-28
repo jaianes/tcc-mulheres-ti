@@ -1,64 +1,62 @@
-# Mulheres na Tecnologia da Informação: perfil profissional, cargos e remuneração no mercado brasileiro
+# Mulheres na Tecnologia da Informação: uma análise de perfil profissional, cargos e remuneração no mercado brasileiro
 
-Repositório do Trabalho de Conclusão de Curso (TCC) do curso de Análise e Desenvolvimento de Sistemas do IFNMG – Campus Almenara.
+Repositório do Trabalho de Conclusão de Curso de **Jaiane Gonçalves de Sousa**, do curso de Análise e Desenvolvimento de Sistemas do Instituto Federal do Norte de Minas Gerais (IFNMG), Campus Almenara, 2026.
 
-**Autora:** Jaiane Gonçalves de Sousa
-**Orientadora:** Suzana Viana Mota
+- Orientadora: Profª Suzana Viana Mota
+- Coorientador: Prof. Alan Teixeira de Oliveira
 
-## Sobre o projeto
+## Sobre o trabalho
 
-Este trabalho descreve e compara a participação feminina, os cargos e a remuneração de homens e mulheres no mercado brasileiro de Tecnologia da Informação, a partir de duas pesquisas de mercado de 2021 a 2025: o **Código Fonte TV (CFTV)**, que cobre a TI em geral, e o **State of Data Brazil (SoD)**, que cobre a área de Dados. A análise de cargos é feita apenas no SoD, pois o CFTV não cruza cargo com gênero.
-
-Os resultados descrevem os respondentes de cada edição e não representam toda a população de profissionais de TI.
+A pesquisa é aplicada, descritiva e quantitativa, com dados secundários. Ela analisa a participação das mulheres na área de TI, os cargos que ocupam e a remuneração, de 2021 a 2025, e compara a área de dados com a TI em geral. A lacuna salarial entre homens e mulheres foi calculada com valores corrigidos pelo IPCA, e a incerteza foi estimada por bootstrap.
 
 ## Fontes de dados
 
-| Fonte | Público | Tipo de dado | Edições |
+| Fonte | Abrangência | Participantes por edição (2021 a 2025) | Forma de acesso |
 |---|---|---|---|
-| Código Fonte TV (CFTV) | TI em geral | Painéis com gráficos (sem microdados) | 2021–2025 |
-| State of Data Brazil (SoD) | Área de Dados | Microdados em CSV | 2021–2025 |
+| Pesquisa Salarial de Programadores, do Código Fonte TV (CFTV) | TI em geral | 11.441; 11.521; 17.818; 15.049; 12.510 | Somente painéis com gráficos. Não há microdados. |
+| State of Data Brazil (SoD), da Data Hackers | Área de dados e IA | 2.645; 4.271; 5.293; 5.217; 3.495 | Arquivos CSV no Kaggle |
 
-**CFTV:** https://pesquisa.codigofonte.com.br (painéis acessados em 17/10/2026).
-
-**SoD (conjuntos de dados no Kaggle):**
-- https://www.kaggle.com/datasets/datahackers/state-of-data-2021
-- https://www.kaggle.com/datasets/datahackers/state-of-data-2022
-- https://www.kaggle.com/datasets/datahackers/state-of-data-brazil-2023
-- https://www.kaggle.com/datasets/datahackers/state-of-data-brazil-20242025
-- https://www.kaggle.com/datasets/datahackers/state-of-data-brazil-2025-2026
-  
+Os arquivos CSV do SoD **não estão neste repositório**. Para repetir a análise, é preciso baixá-los no Kaggle (ver "Como executar").
 
 ## Conteúdo do repositório
 
-| Arquivo | Descrição |
-|---|---|
-| `ANALISE_DADOS.ipynb` | Notebook (Google Colab) com toda a análise. Parte 1: SoD (2021–2025). Parte 2: CFTV (geral e por área de atuação). Parte 3: comparação entre as pesquisas. Ao final, correção dos salários pelo IPCA. |
-| `Rastreabilidade_CFTV.xlsx` | Registro de cada valor extraído dos 51 painéis do CFTV: ano, área, URL, número de participantes, percentuais por gênero, altura das barras por faixa salarial, data de acesso e forma de extração. |
+```
+ANALISE_DADOS.ipynb        notebook com toda a análise (Python, Google Colab)
+Rastreabilidade_CFTV.xlsx  planilha com os 51 painéis do CFTV consultados
+figuras/                   figuras da monografia (figura01 a figura10)
+README.md                  este arquivo
+```
+
+## Organização do notebook
+
+- **Parte 1, State of Data Brazil:** carga das cinco edições, padronização das colunas, agrupamento dos cargos, conversão das faixas salariais, gráficos de cada edição, resumo comparativo e bootstrap da lacuna salarial e da sua variação entre 2021 e 2025.
+- **Parte 2, Código Fonte TV:** dados extraídos manualmente dos painéis, remuneração por gênero e recorte por área de atuação (2023 a 2025).
+- **Parte 3, comparação entre as fontes:** percentual de mulheres, lacuna salarial, correção pelo IPCA e distribuição por faixa salarial (Figuras 9 e 10).
 
 ## Como executar
 
-1. Abra o notebook no Google Colab.
-2. Salve os arquivos do SoD (`Dados_2021.csv` a `Dados_2025.csv`) em uma pasta do seu Google Drive e ajuste o caminho na variável `PASTA` do notebook.
-3. Execute: *Ambiente de execução → Executar tudo*.
+1. Baixar no Kaggle as cinco edições do State of Data Brazil (2021 a 2025).
+2. Salvar os arquivos no Google Drive, na pasta `MyDrive/TCC/dados/`, com os nomes `Dados_2021.csv`, `Dados_2022.csv`, `Dados_2023.csv`, `Dados_2024.csv` e `Dados_2025.csv`.
+3. Abrir o `ANALISE_DADOS.ipynb` no Google Colab.
+4. No menu "Ambiente de execução", escolher "Reiniciar sessão e executar tudo". Na primeira execução, o Colab pede permissão para acessar o Drive.
 
-Os dados do CFTV já estão inseridos no notebook e documentados na planilha de rastreabilidade.
+O notebook usa Python, com as bibliotecas Pandas, NumPy e Matplotlib. As duas primeiras células montam o Drive e definem o padrão dos gráficos (220 dpi, fundo branco e vírgula como separador decimal). A semente do bootstrap é fixa (42), então os resultados saem iguais em toda execução.
 
-**Bibliotecas:** Python, Pandas, NumPy, Matplotlib e SciPy.
+## Resumo do método
 
-## Métodos
-
-- **Salário estimado:** como os salários são informados em faixas, utiliza-se o ponto médio de cada faixa (R$ 25.000 para as faixas acima de R$ 20.000 no CFTV).
-- **Lacuna salarial:** (média dos homens − média das mulheres) ÷ média dos homens, em percentual.
-- **Correção pelo IPCA:** valores corrigidos para dezembro de 2025, usando a série 433 do Banco Central (IBGE) e o mês central do período de coleta de cada edição como referência. A lacuna percentual dentro de um mesmo ano não se altera.
-- **CFTV:** o número de pessoas por faixa é estimado a partir da altura das barras dos gráficos, do percentual de cada gênero e do total de participantes.
-- **Intervalos de confiança:** bootstrap com semente fixa (42), com 5.000 sorteios no SoD e 3.000 no CFTV. Na análise por área do CFTV, só são calculados para áreas com pelo menos 100 mulheres.
-- **Testes estatísticos (SoD):** Welch (comparação de médias), Mann-Whitney (comparação de posições) e d de Cohen (tamanho do efeito).
-- **Comparação entre as pesquisas:** descritiva. O teste qui-quadrado é usado apenas como indicativo para a participação feminina.
+- **Faixas salariais:** cada faixa foi convertida no seu ponto médio. No SoD, a faixa aberta "Acima de R$ 40.001" recebeu R$ 45.000. No CFTV, as faixas acima de R$ 20.000 foram somadas em uma só, com valor de R$ 25.000.
+- **Lacuna salarial:** (média dos homens − média das mulheres) ÷ média dos homens × 100.
+- **Bootstrap:** intervalo de confiança de 95%, com 5.000 sorteios no SoD e 3.000 no CFTV. Nas áreas do CFTV, só entraram as que têm pelo menos 100 mulheres.
+- **IPCA:** série 433 do SGS do Banco Central, com data-base em dezembro de 2025. A referência de cada edição é o mês central da coleta. No SoD, novembro de cada ano. No CFTV, novembro de 2020, janeiro de 2022, março de 2023, abril de 2024 e maio de 2025.
+- **Dados do CFTV:** os valores foram estimados a partir da altura das barras dos painéis, combinada com o percentual de cada gênero e o número de participantes. A planilha `Rastreabilidade_CFTV.xlsx` registra, para cada painel, o endereço, o número de participantes, os percentuais por gênero, a altura das barras, a data de acesso (17/10/2026) e a forma de obtenção.
 
 ## Limitações
 
-- Dados de adesão voluntária (autosseleção): não representam toda a população de profissionais de TI.
-- No CFTV, os dados vêm de gráficos e as contagens por faixa salarial são estimadas.
-- Os salários são aproximados pelo ponto médio das faixas.
-- As pesquisas têm públicos, amostras e faixas salariais diferentes, o que limita a comparabilidade.
-- O CFTV não permite cruzar cargo ou senioridade com gênero, então as diferenças salariais observadas não controlam essas variáveis.
+- As respostas das duas pesquisas são voluntárias. As amostras não são probabilísticas, e os resultados descrevem apenas quem respondeu.
+- Os dados do CFTV são estimativas feitas a partir dos painéis.
+- O SoD cobre só a área de dados, e o CFTV cobre a TI em geral. Por isso, a comparação entre as duas pesquisas é descritiva, sem testes estatísticos entre elas.
+- A edição de 2025 do SoD tem 3.495 registros no arquivo, e o relatório cita mais de 3,2 mil profissionais. Como a fonte não explica a diferença, todos os registros foram mantidos.
+
+## Como citar
+
+SOUSA, Jaiane Gonçalves de. **Mulheres na Tecnologia da Informação: uma análise de perfil profissional, cargos e remuneração no mercado brasileiro**. 2026. Trabalho de Conclusão de Curso (Análise e Desenvolvimento de Sistemas) — Instituto Federal do Norte de Minas Gerais, Campus Almenara, 2026.
