@@ -23,7 +23,7 @@ Os arquivos CSV do SoD **não estão neste repositório**. Para repetir a análi
 ```
 ANALISE_DADOS.ipynb        notebook com toda a análise (Python, Google Colab)
 Rastreabilidade_CFTV.xlsx  planilha com os 51 painéis do CFTV consultados
-figuras/                   figuras da monografia (figura01 a figura10)
+figura*.png                figuras da monografia (figura01 a figura10; a figura 2 tem duas partes, 02a e 02b)
 README.md                  este arquivo
 ```
 
